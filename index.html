@@ -4,138 +4,250 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#140e26">
-  <meta name="description" content="Un calendario de adviento 3D hecho con amor para Jhade: 24 días, 24 sorpresas y un corazón que la elige cada día.">
-  <title>Para Jhade · Calendario de Adviento</title>
+  <meta name="description" content="Una página para Jhade: una carta, nuestras canciones, nuestras fotos y un recordatorio de cuánto te amo.">
+  <meta property="og:title" content="Para Jhade ❤ Eres mi persona favorita">
+  <meta property="og:description" content="Una página hecha con amor para recordarte cuánto te amo.">
+  <meta property="og:image" content="https://alexanderseguraguevara-prog.github.io/calendario-jhade/assets/images/photo-juntos.jpg">
+  <title>Para Jhade ❤ Eres mi persona favorita</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff9ec7'/%3E%3Cstop offset='1' stop-color='%23c73b5a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23140e26'/%3E%3Cpath d='M32 52C20 43 12 36 12 26.5 12 19 18 14 24.5 14c4 0 6.6 2 7.5 4.4C32.9 16 35.5 14 39.5 14 46 14 52 19 52 26.5 52 36 44 43 32 52z' fill='url(%23g)'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/amor.css">
 </head>
 <body>
-  <!-- Escenario 3D -->
-  <div id="scene" class="scene" aria-hidden="true"></div>
-  <div class="vignette" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true"></div>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <div id="floatingHearts" class="floating-hearts" aria-hidden="true"></div>
 
-  <!-- Barra superior -->
   <header class="topbar">
-    <div class="brand">
+    <a class="brand" href="#inicio" aria-label="Para Jhade, inicio">
       <span class="brand-heart" aria-hidden="true">❤</span>
-      <div class="brand-copy">
-        <h1>Calendario de Jhade</h1>
-        <p class="brand-sub">24 días · 24 sorpresas · un corazón que te elige</p>
-        <div class="progress" aria-label="Progreso del calendario">
-          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-          <span id="progressText" class="progress-text">0 / 24</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="controls">
-      <button id="musicBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Activar música navideña" title="Música navideña">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 18V5l10-2v13"></path>
-          <circle cx="6" cy="18" r="3"></circle>
-          <circle cx="16" cy="16" r="3"></circle>
-        </svg>
-        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
-      <button id="testBtn" class="chip-btn" type="button" aria-pressed="false" title="Desbloquear todas las puertas">
-        <span class="chip-dot" aria-hidden="true"></span>
-        Modo prueba
-      </button>
-      <button id="resetBtn" class="icon-btn" type="button" aria-label="Reiniciar el calendario" title="Reiniciar progreso">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 12a9 9 0 1 0 3-6.7"></path>
-          <path d="M3 4v5h5"></path>
-        </svg>
-      </button>
-    </div>
+      <span>Para Jhade</span>
+    </a>
+    <nav class="topnav" aria-label="Secciones de la página">
+      <a href="#carta">Mi carta</a>
+      <a href="#canciones">Canciones</a>
+      <a href="#recuerdos">Recuerdos</a>
+      <a href="#video">Un beso</a>
+    </nav>
   </header>
 
-  <div id="hint" class="hint">
-    <span class="hint-spark" aria-hidden="true">✦</span>
-    <span class="hint-text">Toca una puerta iluminada para abrir tu sorpresa</span>
-    <span class="hint-spark" aria-hidden="true">✦</span>
-  </div>
-
-  <div id="tooltip" class="door-tooltip" role="status" aria-live="polite"></div>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- Introducción -->
-  <section id="intro" class="intro" aria-labelledby="introTitle">
-    <div id="introSnow" class="intro-snow" aria-hidden="true"></div>
-    <div class="intro-glow intro-glow-a" aria-hidden="true"></div>
-    <div class="intro-glow intro-glow-b" aria-hidden="true"></div>
-
-    <div class="intro-card">
-      <div class="gift-illustration" aria-hidden="true">
-        <svg viewBox="0 0 200 200" role="img">
-          <defs>
-            <linearGradient id="giftBox" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ff9ec7"></stop>
-              <stop offset="1" stop-color="#c73b5a"></stop>
-            </linearGradient>
-            <linearGradient id="giftRibbon" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#ffe7b0"></stop>
-              <stop offset="1" stop-color="#e2ac4f"></stop>
-            </linearGradient>
-            <radialGradient id="giftGlow" cx="50%" cy="50%" r="50%">
-              <stop offset="0" stop-color="#ffd6e7" stop-opacity=".8"></stop>
-              <stop offset="1" stop-color="#ffd6e7" stop-opacity="0"></stop>
-            </radialGradient>
-            <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="6" result="b"></feGaussianBlur>
-              <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
-            </filter>
-          </defs>
-          <ellipse cx="100" cy="178" rx="62" ry="12" fill="#0b0718" opacity=".35"></ellipse>
-          <circle cx="100" cy="94" r="78" fill="url(#giftGlow)"></circle>
-          <g filter="url(#softGlow)">
-            <path d="M100 38c-8-13-28-16-36-5-7 10 3 19 36 24 33-5 43-14 36-24-8-11-28-8-36 5z" fill="url(#giftRibbon)"></path>
-            <rect x="52" y="72" width="96" height="82" rx="9" fill="url(#giftBox)"></rect>
-            <rect x="92" y="38" width="16" height="116" rx="3" fill="url(#giftRibbon)"></rect>
-            <rect x="52" y="104" width="96" height="15" fill="url(#giftRibbon)"></rect>
-            <rect x="52" y="72" width="96" height="82" rx="9" fill="none" stroke="#fff3e2" stroke-opacity=".35" stroke-width="2"></rect>
-          </g>
-          <path d="M100 128c-9-7-16-12-16-19 0-6 5-9 9-9 3 0 5 1 7 3 2-2 4-3 7-3 4 0 9 3 9 9 0 7-7 12-16 19z" fill="#fff6ec" opacity=".92"></path>
-          <g fill="#ffe7b0" opacity=".9">
-            <circle cx="38" cy="60" r="2.4"></circle>
-            <circle cx="164" cy="52" r="2"></circle>
-            <circle cx="170" cy="118" r="2.6"></circle>
-            <circle cx="30" cy="126" r="1.8"></circle>
-          </g>
-        </svg>
+  <main>
+    <!-- Portada -->
+    <section id="inicio" class="hero">
+      <div class="hero-copy reveal is-visible">
+        <p class="eyebrow">Una página para que nunca lo olvides</p>
+        <h1>Te amo,<br><span>Jhade</span></h1>
+        <p class="hero-lead">
+          Si algún día necesitas leerlo despacio, aquí está, para que lo recuerdes siempre:
+          eres mi persona favorita, mi calma, mi risa favorita y el lugar al que quiero volver todos los días.
+        </p>
+        <div class="hero-actions">
+          <button id="heroPlayBtn" class="primary-btn" type="button">
+            <span class="btn-icon" aria-hidden="true">▶</span>
+            <span>Escuchar nuestra canción</span>
+          </button>
+          <a class="secondary-btn" href="#carta">Leer mi carta ↓</a>
+        </div>
+        <p class="hero-note">Hecha con todo mi amor, solo para ti.</p>
       </div>
 
-      <p class="eyebrow">Un regalo hecho con amor</p>
-      <h2 id="introTitle" class="intro-title">Para Jhade <span aria-hidden="true">❤</span></h2>
-      <p class="intro-text">
-        He preparado algo especial para ti.<br>
-        24 días, 24 sorpresas y un corazón que te elige cada día.<br>
-        <strong>¿Estás lista para descubrirlo?</strong>
-      </p>
-      <button id="startBtn" class="primary-btn" type="button">
-        <span>Abrir mi regalo</span>
-        <span class="btn-arrow" aria-hidden="true">→</span>
+      <div class="hero-photo reveal is-visible" aria-hidden="false">
+        <figure class="polaroid hero-polaroid">
+          <img src="assets/images/photo-juntos.jpg" alt="Jhade y yo, juntos, sonriendo">
+          <figcaption>Tú y yo, siempre nosotros ❤</figcaption>
+        </figure>
+        <span class="hero-sticker" aria-hidden="true">❤</span>
+      </div>
+    </section>
+
+    <p class="ribbon reveal" aria-hidden="true">Eres mi calma · Mi risa favorita · Mi hogar · Mi persona favorita</p>
+
+    <!-- Carta -->
+    <section id="carta" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Una carta para ti</p>
+        <h2>Lo que siento por ti</h2>
+        <p class="section-sub">Para que la releas en los días buenos… y también en los días grises.</p>
+      </div>
+
+      <article class="letter reveal">
+        <div class="letter-flourish" aria-hidden="true">✦ ✦ ✦</div>
+        <h3>Mi Jhade,</h3>
+        <p>
+          A veces intento ordenar todo lo que siento y las palabras se quedan cortas. Pero quiero intentarlo,
+          porque mereces escucharlo claro y sin rodeos: <strong>te amo</strong>. Te amo por la persona que eres,
+          por tu manera de reírte, por tus abrazos, por tu paciencia y por esa forma tan tuya de hacer sentir
+          hogar a cualquier lugar.
+        </p>
+        <p>
+          Me encanta mirarte cuando estás feliz, cuando hablas de lo que te emociona, cuando te da vergüenza sonreír
+          o cuando te quedas dormida a mitad de una conversación. Me encanta tu voz, tus ideas, tu carácter y hasta
+          tus días difíciles, porque incluso en esos días sigues siendo tú: la persona que elijo una y otra vez.
+        </p>
+        <p>
+          Quiero que sepas que no estoy aquí solo en los momentos bonitos. Quiero estar en tus mañanas tranquilas y
+          en tus noches largas, en tus logros y en tus dudas, en nuestras fotos, en nuestros videos y en todo lo que
+          todavía vamos a vivir. Contigo, el futuro no me da miedo: me ilusiona.
+        </p>
+        <p>
+          Gracias por existir, por elegirme y por hacer que mi vida se sienta más bonita desde que estás en ella.
+          Si algún día el mundo se pone pesado, vuelve a esta página y recuerda esto: hay alguien que te ama
+          muchísimo, que te admira y que te elige todos los días.
+        </p>
+        <p class="letter-sign">Con todo mi amor, siempre tuyo. ❤</p>
+        <span class="wax-seal" aria-hidden="true">❤</span>
+      </article>
+    </section>
+
+    <!-- Razones interactivas -->
+    <section class="section reasons-section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Un recordatorio rápido</p>
+        <h2>Razones para amarte</h2>
+        <p class="section-sub">Toca el corazón y lee una razón cada vez. Hay muchas más de las que caben aquí.</p>
+      </div>
+
+      <div class="reason-box reveal">
+        <button id="reasonHeart" class="reason-heart" type="button" aria-label="Mostrar otra razón para amarte">❤</button>
+        <p id="reasonText" class="reason-text" aria-live="polite">Porque tu sonrisa puede cambiarme el día entero.</p>
+        <p id="reasonCount" class="reason-count">1 / 12</p>
+      </div>
+    </section>
+
+    <!-- Canciones -->
+    <section id="canciones" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Nuestra banda sonora</p>
+        <h2>Dos canciones, un solo sentimiento</h2>
+        <p class="section-sub">Dale play y piensa en nosotros. Las dos hablan de ti, aunque con palabras distintas.</p>
+      </div>
+
+      <div class="songs-grid">
+        <article class="song-card reveal">
+          <div class="vinyl" aria-hidden="true"><span class="vinyl-center">❤</span></div>
+          <p class="song-kicker">La que más nos representa</p>
+          <h3>Mi Persona Favorita</h3>
+          <p class="song-artist">Río Roma</p>
+          <p class="song-note">Porque desde que llegaste, tú eres exactamente eso: mi persona favorita en este mundo.</p>
+          <audio id="audioRio" preload="metadata" src="assets/music/mi-persona-favorita.mp3"></audio>
+          <div class="player" data-player="audioRio">
+            <button class="play-btn" type="button" aria-label="Reproducir Mi Persona Favorita">▶</button>
+            <div class="player-main">
+              <input class="progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de Mi Persona Favorita">
+              <div class="time-row"><span class="current">0:00</span><span class="duration">4:01</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="song-card reveal">
+          <div class="vinyl vinyl-gold" aria-hidden="true"><span class="vinyl-center">❤</span></div>
+          <p class="song-kicker">Porque te adoro</p>
+          <h3>Adore You</h3>
+          <p class="song-artist">Harry Styles</p>
+          <p class="song-note">Porque te adoro tal como eres, y me encanta que seas la persona a la que se la dedico.</p>
+          <audio id="audioHarry" preload="metadata" src="assets/music/adore-you.mp3"></audio>
+          <div class="player" data-player="audioHarry">
+            <button class="play-btn" type="button" aria-label="Reproducir Adore You">▶</button>
+            <div class="player-main">
+              <input class="progress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso de Adore You">
+              <div class="time-row"><span class="current">0:00</span><span class="duration">3:28</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recuerdos -->
+    <section id="recuerdos" class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Momentos guardados</p>
+        <h2>Un poquito de nosotros</h2>
+        <p class="section-sub">Cada foto es un recuerdo. Y cada recuerdo contigo vale oro.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="polaroid tilt-left reveal">
+          <img src="assets/images/photo-juntos.jpg" alt="Jhade y yo juntos, sonriendo a la cámara" loading="lazy">
+          <figcaption>Juntos, como siempre ❤</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right reveal">
+          <img src="assets/images/nosotros-formal.jpg" alt="Jhade y yo elegantes, muy cerca" loading="lazy">
+          <figcaption>Nuestra noche especial</figcaption>
+        </figure>
+        <figure class="polaroid tilt-right-2 reveal">
+          <img src="assets/images/jhade-cafe.jpg" alt="Jhade sonriendo en una cafetería con su té" loading="lazy">
+          <figcaption>Esa sonrisa de cafetería ☕</figcaption>
+        </figure>
+        <figure class="polaroid tilt-left-2 reveal">
+          <img src="assets/images/jhade-selfie.jpg" alt="Jhade sonriendo con su camiseta de Baby Yoda" loading="lazy">
+          <figcaption>Mi lugar favorito eres tú</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Video -->
+    <section id="video" class="section video-section">
+      <div class="video-copy reveal">
+        <p class="eyebrow">Para cuando me extrañes</p>
+        <h2>Un beso para ti</h2>
+        <p>
+          No es una película larga, pero es de mis videos favoritos tuyos. Dale play cada vez que quieras
+          recordarme cerca, porque yo estoy pensando en ti casi todo el tiempo.
+        </p>
+        <p class="video-sign">Te amo. Hoy, mañana y siempre.</p>
+      </div>
+      <div class="phone-frame reveal">
+        <video src="assets/videos/nuestro-video.mp4" poster="assets/images/video-poster.jpg" controls playsinline preload="metadata"></video>
+      </div>
+    </section>
+
+    <!-- Promesas -->
+    <section class="section">
+      <div class="section-head reveal">
+        <p class="eyebrow">Mi promesa</p>
+        <h2>Lo que quiero darte siempre</h2>
+      </div>
+      <div class="promises-grid">
+        <article class="promise-card reveal">
+          <span class="promise-icon" aria-hidden="true">❤</span>
+          <h3>Elegirte cada día</h3>
+          <p>En lo fácil y en lo difícil. Hoy, mañana y en todos los diciembres que vienen.</p>
+        </article>
+        <article class="promise-card reveal">
+          <span class="promise-icon" aria-hidden="true">✦</span>
+          <h3>Cuidar tu sonrisa</h3>
+          <p>Hacerte reír, acompañarte y celebrarte incluso en tus días más cansados.</p>
+        </article>
+        <article class="promise-card reveal">
+          <span class="promise-icon" aria-hidden="true">⌂</span>
+          <h3>Ser tu calma</h3>
+          <p>Un abrazo seguro cuando el mundo se sienta pesado y un hogar al que siempre volver.</p>
+        </article>
+        <article class="promise-card reveal">
+          <span class="promise-icon" aria-hidden="true">∞</span>
+          <h3>Construir nuestro futuro</h3>
+          <p>Más recuerdos, más viajes, más canciones nuestras y una vida entera a tu lado.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final -->
+    <section class="finale reveal">
+      <span class="finale-heart" aria-hidden="true">❤</span>
+      <h2>Te amo, Jhade</h2>
+      <p>Gracias por ser tú. Gracias por nosotros.</p>
+      <button id="loveBtn" class="primary-btn" type="button">
+        <span aria-hidden="true">❤</span>
+        <span>Tócame y recibe amor</span>
       </button>
-      <p class="intro-note">Con todo mi amor, para ti.</p>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <!-- Modal de sorpresas -->
-  <div id="modal" class="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close="true"></div>
-    <div class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <button id="closeModal" class="modal-close" type="button" aria-label="Cerrar sorpresa">×</button>
-      <div id="surpriseContent" class="surprise-content"></div>
-    </div>
-  </div>
+  <footer class="footer">
+    <p>Hecha con amor para <strong>Jhade</strong> · Eres mi persona favorita ❤</p>
+    <p class="footer-small"><a href="calendario.html">Ver el calendario anterior</a></p>
+  </footer>
 
-  <!-- Confeti de corazones -->
-  <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
-
-  <!-- Librerías y lógica -->
-  <script src="assets/libs/three.min.js"></script>
-  <script src="js/surprises.js"></script>
-  <script src="js/script.js"></script>
+  <canvas id="heartCanvas" class="heart-canvas" aria-hidden="true"></canvas>
+  <script src="js/amor.js"></script>
 </body>
 </html>

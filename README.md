@@ -1,8 +1,10 @@
-# Calendario de Jhade ❤️
+# Para Jhade ❤️ Eres mi persona favorita
 
-Un calendario de Adviento 3D, romántico y hecho a mano: 24 puertas, 24 sorpresas y una casita de invierno que se puede explorar desde el navegador.
+Una página romántica y sencilla para recordarle a Jhade cuánto la amo: una carta, razones para amarla, nuestras canciones, nuestras fotos y un video con un beso.
 
-No necesita instalación ni conexión a internet. Todo funciona en local.
+La página principal es `index.html`. El calendario de Adviento anterior quedó guardado como respaldo en `calendario.html` (sigue funcionando con `css/styles.css` y `js/script.js`).
+
+No necesita instalación ni conexión a internet. Todo funciona en local. En GitHub Pages se publica automáticamente desde la rama `main`.
 
 ## Cómo abrirlo
 
@@ -23,22 +25,32 @@ Haz doble clic en `index.html`. También funciona, pero Live Server evita restri
 
 ```
 Calendario-Jhade/
-├── index.html              Página principal, intro, controles y modal
+├── index.html              Página principal para Jhade (carta, canciones, fotos y video)
+├── calendario.html         Calendario de Adviento anterior (respaldo)
 ├── css/
-│   └── styles.css          Estilos, animaciones y responsive
+│   ├── amor.css            Estilos de la página principal
+│   └── styles.css          Estilos del calendario anterior
 ├── js/
-│   ├── script.js           Escena 3D, puertas, cámara, música y lógica
-│   └── surprises.js        Las 24 sorpresas (editable)
+│   ├── amor.js             Corazoncitos, razones, reproductores y confeti
+│   ├── script.js           Escena 3D del calendario anterior
+│   └── surprises.js        Las 24 sorpresas del calendario (editable)
 ├── assets/
-│   ├── images/             Ilustraciones SVG locales
+│   ├── images/             Fotos reales e ilustraciones
 │   ├── libs/
-│   │   └── three.min.js    Three.js r128 local
-│   ├── music/              Opcional: audios propios
-│   └── videos/             Opcional: videos propios
+│   │   └── three.min.js    Three.js r128 local (para el calendario)
+│   ├── music/              Canciones: mi-persona-favorita.mp3 y adore-you.mp3
+│   └── videos/             nuestro-video.mp4
 └── README.md
 ```
 
-## Controles
+## Controles de la página principal
+
+- **Botón de la portada**: reproduce «Mi Persona Favorita» y baja a la sección de canciones.
+- **Reproductores**: play/pausa y barra de progreso en cada canción; solo suena una a la vez.
+- **Corazón de las razones**: muestra otra razón para amarla.
+- **Botón final**: lanza corazones de confeti.
+
+## Controles del calendario (`calendario.html`)
 
 - **Nota musical**: activa o pausa la música navideña generada con Web Audio.
 - **Modo prueba**: desbloquea las 24 puertas para revisar todo el calendario.
