@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">Mi lugar favorito</title>
+  <desc id="desc">Ilustración de una pareja frente a frente, rodeada de luces cálidas y bokeh.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c0f22"/>
+      <stop offset=".55" stop-color="#43203c"/>
+      <stop offset="1" stop-color="#7a3a52"/>
+    </linearGradient>
+    <radialGradient id="bokeh" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd98e" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#ffb45c" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#ffb45c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bokehPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffb6d4" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ffb6d4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffcf9a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#ffcf9a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lightString" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4a2a3c"/>
+      <stop offset="1" stop-color="#2a1728"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="10"/></filter>
+    <filter id="soft2"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#bg)"/>
+
+  <g filter="url(#soft)">
+    <circle cx="90" cy="120" r="46" fill="url(#bokeh)"/>
+    <circle cx="180" cy="80" r="26" fill="url(#bokehPink)"/>
+    <circle cx="690" cy="100" r="55" fill="url(#bokeh)"/>
+    <circle cx="760" cy="220" r="34" fill="url(#bokehPink)"/>
+    <circle cx="60" cy="300" r="38" fill="url(#bokehPink)"/>
+    <circle cx="730" cy="390" r="42" fill="url(#bokeh)"/>
+    <circle cx="130" cy="450" r="26" fill="url(#bokeh)"/>
+    <circle cx="300" cy="90" r="20" fill="url(#bokeh)"/>
+    <circle cx="500" cy="70" r="30" fill="url(#bokehPink)"/>
+  </g>
+
+  <g>
+    <path d="M0 70 C140 140 260 40 400 110 C540 180 660 70 800 130" fill="none" stroke="url(#lightString)" stroke-width="3"/>
+    <g filter="url(#soft2)">
+      <circle cx="80" cy="96" r="7" fill="#ffd98e"/>
+      <circle cx="170" cy="98" r="7" fill="#ff9ec7"/>
+      <circle cx="260" cy="74" r="7" fill="#ffd98e"/>
+      <circle cx="350" cy="86" r="7" fill="#fff2cf"/>
+      <circle cx="440" cy="122" r="7" fill="#ff9ec7"/>
+      <circle cx="530" cy="140" r="7" fill="#ffd98e"/>
+      <circle cx="620" cy="118" r="7" fill="#fff2cf"/>
+      <circle cx="710" cy="106" r="7" fill="#ff9ec7"/>
+    </g>
+    <g fill="#ffe7b0" opacity=".5">
+      <circle cx="80" cy="96" r="16"/>
+      <circle cx="260" cy="74" r="16"/>
+      <circle cx="440" cy="122" r="16"/>
+      <circle cx="620" cy="118" r="16"/>
+    </g>
+  </g>
+
+  <circle cx="400" cy="330" r="240" fill="url(#halo)"/>
+
+  <g transform="translate(400 340)">
+    <!-- Pareja frente a frente -->
+    <g>
+      <path d="M-120 40 C-130 80 -128 150 -118 190 L-58 190 C-48 140 -58 80 -46 40 Z" fill="#180d1c"/>
+      <circle cx="-84" cy="14" r="30" fill="#24122a"/>
+      <path d="M-112 36 C-96 22 -70 22 -56 38 L-58 52 C-76 44 -94 44 -110 54 Z" fill="#7a3a52" opacity=".9"/>
+      <path d="M-52 54 C-30 64 -20 84 -26 108" fill="none" stroke="#e8b7c9" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g>
+      <path d="M56 40 C46 82 48 150 58 190 L118 190 C128 140 118 82 130 40 Z" fill="#1c0f22"/>
+      <circle cx="94" cy="14" r="30" fill="#2a1728"/>
+      <path d="M66 36 C82 22 108 22 122 38 L120 52 C102 44 84 44 68 54 Z" fill="#a04a63" opacity=".9"/>
+      <path d="M126 54 C106 66 100 84 108 106" fill="none" stroke="#ffd6e7" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <path d="M-18 70 C-6 78 6 78 18 70" fill="none" stroke="#1c0f22" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="-2" cy="88" r="9" fill="#24122a"/>
+    <circle cx="10" cy="88" r="8" fill="#2a1728"/>
+    <ellipse cx="0" cy="200" rx="150" ry="18" fill="#0b0712" opacity=".45"/>
+  </g>
+
+  <g transform="translate(400 200)">
+    <path d="M0 12 C-10 4 -17 -2 -17 -9 C-17 -15 -13 -18 -9 -18 C-5 -18 -2 -15 0 -12 C2 -15 5 -18 9 -18 C13 -18 17 -15 17 -9 C17 -2 10 4 0 12 Z" fill="#ff9ec7" opacity=".95"/>
+    <circle r="42" fill="url(#halo)" opacity=".6"/>
+  </g>
+
+  <g fill="#ffe7b0" opacity=".6">
+    <circle cx="200" cy="380" r="2.4"/>
+    <circle cx="250" cy="260" r="2"/>
+    <circle cx="560" cy="300" r="2.2"/>
+    <circle cx="610" cy="420" r="2.6"/>
+    <circle cx="160" cy="200" r="1.8"/>
+    <circle cx="640" cy="210" r="1.8"/>
+  </g>
+</svg>

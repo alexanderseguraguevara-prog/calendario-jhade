@@ -1,0 +1,9 @@
+VIDEOS OPCIONALES
+
+El día 12 usa una dedicatoria animada por defecto.
+Para usar un video real, copia aquí tu archivo MP4 (H.264) y añade su ruta
+en js/surprises.js dentro del día 12:
+
+  video: "assets/videos/nombre-del-video.mp4"
+
+Comprueba que el video se reproduce correctamente en el navegador.
