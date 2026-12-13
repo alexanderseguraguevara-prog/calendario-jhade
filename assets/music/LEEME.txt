@@ -1,7 +1,0 @@
-MÚSICA OPCIONAL
-
-La música del calendario se genera con Web Audio y no necesita archivos.
-Si quieres usar una canción propia, copia aquí el MP3/M4A y sigue las
-instrucciones del README principal para conectarla al reproductor.
-
-Sugerencia: usa archivos ligeros y comprueba que tienes permiso para usarlos.
