@@ -950,6 +950,88 @@ main {
   color: rgba(255, 246, 236, 0.68);
 }
 
+/* ---------- El único fin ---------- */
+.purpose-card {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(34px, 6vw, 62px);
+  overflow: hidden;
+  text-align: center;
+  border-radius: 32px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 158, 199, 0.18), transparent 55%),
+    linear-gradient(165deg, rgba(47, 27, 58, 0.94), rgba(20, 12, 30, 0.97));
+  border: 1px solid rgba(247, 200, 115, 0.32);
+  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.46);
+}
+
+.purpose-card::before {
+  content: "❤";
+  position: absolute;
+  top: -70px;
+  right: -30px;
+  font-size: 280px;
+  line-height: 1;
+  color: rgba(255, 158, 199, 0.06);
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+.purpose-card h2 {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  line-height: 1.15;
+  background: linear-gradient(95deg, var(--pink-soft), var(--pink) 50%, var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.purpose-card p {
+  position: relative;
+  max-width: 62ch;
+  margin: 0 auto 1.05em;
+  font-family: var(--font-serif);
+  font-size: clamp(1.02rem, 2.3vw, 1.16rem);
+  line-height: 1.9;
+  color: rgba(255, 246, 236, 0.86);
+}
+
+.purpose-card .purpose-lead {
+  font-size: clamp(1.12rem, 2.7vw, 1.32rem);
+  color: var(--cream);
+}
+
+.purpose-tags {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 26px auto;
+}
+
+.purpose-tags span {
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  color: var(--pink-soft);
+  background: rgba(255, 158, 199, 0.1);
+  border: 1px solid rgba(255, 158, 199, 0.24);
+}
+
+.purpose-card .purpose-close {
+  margin: 26px auto 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  line-height: 1.4;
+  color: var(--pink);
+}
+
 /* ---------- Final ---------- */
 .finale {
   max-width: 760px;

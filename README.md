@@ -17,7 +17,8 @@ No necesita instalación ni conexión a internet: todo funciona en local.
 6. **Recuerdos** — galería de fotos.
 7. **Verte feliz** — el video de ella y la promesa de buscar su sonrisa.
 8. **Promesas** — lo que quiero darle siempre.
-9. **Final** — un botón que lanza corazones.
+9. **El único fin** — recordarle cuánto la amo y que ese amor crece cada día.
+10. **Final** — un botón que lanza corazones.
 
 ## Cómo abrirlo
 
