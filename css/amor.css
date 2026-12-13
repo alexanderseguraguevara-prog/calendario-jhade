@@ -982,12 +982,10 @@ main {
   margin: 0 0 22px;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-size: clamp(2.1rem, 5.5vw, 3.2rem);
   line-height: 1.15;
-  background: linear-gradient(95deg, var(--pink-soft), var(--pink) 50%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--cream);
+  text-shadow: 0 6px 30px rgba(255, 158, 199, 0.25);
 }
 
 .purpose-card p {
