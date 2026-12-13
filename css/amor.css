@@ -860,7 +860,7 @@ main {
 /* ---------- Video ---------- */
 .video-section {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) 340px;
   align-items: center;
   gap: clamp(36px, 7vw, 80px);
 }
@@ -874,7 +874,8 @@ main {
   color: rgba(255, 246, 236, 0.82);
 }
 
-.video-sign {
+.video-copy .video-sign {
+  margin-top: 6px;
   font-family: var(--font-display);
   font-size: clamp(1.4rem, 3.4vw, 1.9rem);
   color: var(--pink);
