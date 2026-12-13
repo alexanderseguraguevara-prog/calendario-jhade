@@ -1,6 +1,6 @@
 # Para Jhade ❤️ Eres mi persona favorita
 
-Una página romántica y sencilla para recordarle a Jhade cuánto la amo: una carta, razones para amarla, nuestras canciones, nuestras fotos y un video con un beso.
+Una página romántica y sencilla para recordarle a Jhade cuánto la amo: una carta, la historia de nuestros anillos de promesa, razones para amarla, nuestras canciones, nuestras fotos y un video con un beso.
 
 La página principal es `index.html`. El calendario de Adviento anterior quedó guardado como respaldo en `calendario.html` (sigue funcionando con `css/styles.css` y `js/script.js`).
 
